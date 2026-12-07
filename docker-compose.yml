@@ -1,0 +1,27 @@
+# Minimal local Postgres stand for the synthetic Supabase-style demo.
+# Uses plain postgres:16-alpine so it starts anywhere with Docker.
+# For a real Supabase stack use the official `supabase/postgres` image and
+# the Supabase CLI (`supabase start`) — its image tags/config are version-specific,
+# so this demo intentionally keeps the dependency to a plain Postgres.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: vibe-safety-demo-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      # Supabase conventions use 54322; no host 5432 conflict.
+      - "54322:5432"
+    volumes:
+      - demo-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  demo-db-data:

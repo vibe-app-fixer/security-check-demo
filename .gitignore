@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Secrets / local configuration
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+
+# Test / coverage artifacts
+coverage/
